@@ -192,8 +192,9 @@ class _MainDashboardState extends State<MainDashboard> {
                                 ).colorScheme.primaryContainer,
                               ),
                               NumberColorChangeTile(
-                                valueName: '/SmartDashboard/luniteCount',
-                                displayText: 'Lunite Count: ',
+                                valueName:
+                                    '/SmartDashboard/Subsystems/Robot/carrotCount',
+                                displayText: 'Carrot Count: ',
                                 decimalPlaces: 0,
                                 colorPicker: (double? n) {
                                   if (n != null) {
@@ -211,8 +212,9 @@ class _MainDashboardState extends State<MainDashboard> {
                                 displayText: 'Robot is in',
                               ),
                               IncrementableCounterTile(
-                                valueName: '/SmartDashboard/luniteCount',
-                                displayText: 'Lunite Count: ',
+                                valueName:
+                                    '/SmartDashboard/Subsystems/Robot/carrotCount',
+                                displayText: 'Carrot Count: ',
                               ),
                             ],
                           ),

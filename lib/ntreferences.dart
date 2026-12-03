@@ -13,7 +13,8 @@ final NTInstance inst = kDebugMode
 // --- CONSTANTS ---
 // Define the path here so we can use it in field_view.dart too
 const String waypointsPath = '/SmartDashboard/FieldPointDisplay/setpoints';
-const String displayPointsPath = '/SmartDashboard/FieldPointDisplay/displayPoints';
+const String displayPointsPath =
+    '/SmartDashboard/FieldPointDisplay/displayPoints';
 const setZeroGyroPath = '/SmartDashboard/Subsystems/Robot/zeroGyroTrigger';
 
 final NTValueNotifier gameTimeNotifier = NTValueNotifier.fromName(
@@ -24,7 +25,7 @@ final NTValueNotifier stateNotifier = NTValueNotifier.fromName(
   valueName: "/SmartDashboard/Subsystems/Robot/currentCommandName",
   inst: inst,
 );
-final robotPosNotifier = NTValueNotifier.fromName(
+final NTValueNotifier robotPosNotifier = NTValueNotifier.fromName(
   valueName: '/SmartDashboard/Subsystems/Robot/robotPosition',
   inst: inst,
 );
@@ -39,11 +40,11 @@ final NTValueNotifier displayPointsEntry = NTValueNotifier.fromName(
   inst: inst,
 );
 
-final matchNumberNotifier = NTValueNotifier.fromName(
+final NTValueNotifier matchNumberNotifier = NTValueNotifier.fromName(
   valueName: '/FMSInfo/MatchNumber',
   inst: inst,
 );
-final isRedAllianceNotifier = NTValueNotifier.fromName(
+final NTValueNotifier isRedAllianceNotifier = NTValueNotifier.fromName(
   valueName: '/FMSInfo/IsRedAlliance',
   inst: inst,
 );

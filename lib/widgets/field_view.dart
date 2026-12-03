@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 // --- CONSTANTS ---
 const double fieldLengthMeters = 16.54;
 const double fieldWidthMeters = 8.21;
-const String fieldImagePath = "images/2026-field.png";
+const String fieldImagePath = "images/2026bb-field.png";
 
 // Field Image & Coordinates
 const double fieldOriginX = 255, fieldOriginY = 1920;
