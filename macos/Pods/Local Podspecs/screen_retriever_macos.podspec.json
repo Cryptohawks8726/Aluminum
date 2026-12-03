@@ -18,7 +18,7 @@
     "FlutterMacOS": []
   },
   "platforms": {
-    "osx": "27.0"
+    "osx": "10.11"
   },
   "pod_target_xcconfig": {
     "DEFINES_MODULE": "YES"
