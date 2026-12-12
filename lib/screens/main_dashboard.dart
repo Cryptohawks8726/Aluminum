@@ -167,11 +167,32 @@ class _MainDashboardState extends State<MainDashboard> {
                     flex: 2,
                     child: Row(
                       mainAxisAlignment: .center,
-                      crossAxisAlignment: .center,
+                      crossAxisAlignment: .start,
                       spacing: 5.0,
                       children: [
                         // State info and bindings
-                        Expanded(flex: 1, child: StateBindingsDisplay()),
+                        Expanded(
+                          flex: 1,
+                          child: NTValuesDisplay(
+                            children: [
+                              ColoredIncrementableCounterTile(
+                                valueName:
+                                    '/SmartDashboard/Subsystems/Robot/carrotCount',
+                                displayText: 'Carrot Count: ',
+                                colorPicker: (double? n) {
+                                  if (n != null) {
+                                    if (n >= 3) {
+                                      return Colors.green;
+                                    } else if (n > 0) {
+                                      return Colors.yellow.shade800;
+                                    }
+                                  }
+                                  return Colors.redAccent;
+                                },
+                              ),
+                            ],
+                          ),
+                        ),
 
                         VerticalDivider(),
 
@@ -191,30 +212,9 @@ class _MainDashboardState extends State<MainDashboard> {
                                   context,
                                 ).colorScheme.primaryContainer,
                               ),
-                              NumberColorChangeTile(
-                                valueName:
-                                    '/SmartDashboard/Subsystems/Robot/carrotCount',
-                                displayText: 'Carrot Count: ',
-                                decimalPlaces: 0,
-                                colorPicker: (double? n) {
-                                  if (n != null) {
-                                    if (n >= 3) {
-                                      return Colors.green;
-                                    } else if (n > 0) {
-                                      return Colors.yellow.shade800;
-                                    }
-                                  }
-                                  return Colors.redAccent;
-                                },
-                              ),
                               StringDisplayTile(
                                 valueName: '/SmartDashboard/currentState',
                                 displayText: 'Robot is in',
-                              ),
-                              IncrementableCounterTile(
-                                valueName:
-                                    '/SmartDashboard/Subsystems/Robot/carrotCount',
-                                displayText: 'Carrot Count: ',
                               ),
                             ],
                           ),

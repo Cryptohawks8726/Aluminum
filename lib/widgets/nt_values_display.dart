@@ -271,3 +271,65 @@ class IncrementableCounterTile extends StatelessWidget {
     );
   }
 }
+
+class ColoredIncrementableCounterTile extends StatelessWidget {
+  late final NTValueNotifier notifier;
+  late final String displayText;
+  final Color Function(double?) colorPicker;
+  final String valueName;
+  ColoredIncrementableCounterTile({
+    super.key,
+    required this.valueName,
+    required this.colorPicker,
+    String? displayText,
+  }) {
+    notifier = NTValueNotifier.fromName(valueName: valueName, inst: inst);
+    this.displayText = displayText ?? valueName;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: notifier,
+      builder: (context, child) {
+        // java default puts everything as doubles
+        double? n = switch (notifier.currentValue) {
+          NTIntegerValue(:final value) => value as double,
+          NTDoubleValue(:final value) => value,
+          _ => null,
+        };
+
+        return Container(
+          padding: EdgeInsets.all(5.0),
+          decoration: BoxDecoration(
+            color: colorPicker(n),
+            borderRadius: BorderRadius.all(Radius.circular(15.0)),
+          ),
+          child: Column(
+            mainAxisAlignment: .center,
+            children: [
+              ElevatedButton(
+                onPressed: () {
+                  if (n != null) {
+                    inst.setEntryDouble(valueName, n + 1);
+                  }
+                },
+                child: Text('+'),
+              ),
+              Text('$displayText ${n?.toStringAsFixed(0) ?? 'Unknown'}'),
+
+              ElevatedButton(
+                onPressed: () {
+                  if (n != null) {
+                    inst.setEntryDouble(valueName, n - 1);
+                  }
+                },
+                child: Text('-'),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
