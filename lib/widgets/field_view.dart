@@ -31,7 +31,7 @@ final pathPaint = Paint()
   ..strokeWidth = 2
   ..style = PaintingStyle.stroke;
 final displayPointPaint = Paint()
-  ..color = Colors.deepOrange
+  ..color = Colors.green
   ..style = PaintingStyle.fill;
 
 class FieldViewWidget extends StatefulWidget {
@@ -55,7 +55,6 @@ class _FieldViewWidgetState extends State<FieldViewWidget> {
     displayPointsEntry.addListener(_updateDisplayPointsFromNT);
     _updateWaypointsFromNT();
     _updateRobotPosition();
-    _updateDisplayPointsFromNT(); // grab any points that are already there
   }
 
   @override
@@ -81,7 +80,7 @@ class _FieldViewWidgetState extends State<FieldViewWidget> {
     });
   }
 
-  // same idea as the waypoint updater below
+  // copy-paste of waypoint updater, too lazy to clean this up.
   void _updateDisplayPointsFromNT() {
     final currentVal = displayPointsEntry.currentValue;
     if (currentVal is NTDoubleArrayValue) {
@@ -327,17 +326,19 @@ class FieldPainter extends CustomPainter {
       );
     }
 
+    // Draw display points
+    for (int i = 0; i < displayPoints.length; i++) {
+      Offset px = _toScreen(displayPoints[i], size);
+      double radius = (i == draggedIndex) ? 8.0 : 6.0;
+      canvas.drawCircle(px, radius, displayPointPaint);
+    }
+
     // Draw Robot
     Offset robotPx = _toScreen(
       Offset(robotPosition[0], robotPosition[1]),
       size,
     );
     _drawRobot(canvas, robotPx.dx, robotPx.dy, robotPosition[2]);
-
-    // carrots go on top, otherwise the robot square hides the close ones
-    for (final point in displayPoints) {
-      canvas.drawCircle(_toScreen(point, size), 6.0, displayPointPaint);
-    }
   }
 
   Offset _toScreen(Offset meters, Size size) {
@@ -381,6 +382,5 @@ class FieldPainter extends CustomPainter {
   bool shouldRepaint(FieldPainter old) =>
       old.robotPosition != robotPosition ||
       old.waypoints != waypoints ||
-      old.displayPoints != displayPoints || // without this, new points never redraw
       old.draggedIndex != draggedIndex;
 }
